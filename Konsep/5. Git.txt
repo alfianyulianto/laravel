@@ -1,0 +1,4 @@
+** Git **
+- Saat kita membuat project Laravel, kita disarnkan untuk menggunakan Git sebagai source code managementnya
+- Kita juga bisa melihat ada file seperti .gitignore yang otomatis dibuat di project Laravel, untuk memberitahu bagian mana yang tidak perlu di commit ke dala Git Repository
+-

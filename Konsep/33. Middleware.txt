@@ -1,0 +1,37 @@
+** Middleware **
+- Middleware merupakan cara untuk melakukan filtering terhadap HtTP Request yang masuk ke aplikasi kita
+- Laravel banyak sekali menggunakan Middleware, contohnya melakukan enkripsi cookie, verifijasi CSRF, authentication dan lain-lain
+- Semua Middleware biasanya disimpan di folder app/Http/Middleware
+
+* Membuat Middleware *
+- Untuk membuat Middleware kita bisa menggunakan file artisan dengan perintah : php artisan make:middleware NamaMiddleware
+- Middleware mendukung dependency injection jadi kita bisa menambahkan dependency yang kita butuhkan di constructor jika memang mau
+- Middleware sebenarnya sebuah class yang sederhana, hany memiliki method hendle(request, closure) yang akan dipanggil sebelum request masuk ke controller kita
+- Jika kita ingin meneruskan ke controller kita bisa panggli closure(), jika tidak kita bisa melakukan manipulasi apapu itu di Middleware
+- Method handle() di Middleware biasanya mengembalikan Response
+
+* Global Middleware *
+- Secara default Middleware tidak akan dieksekusi oleh Laravel, kita perlu meregistrasikan Middelwarenya terlebih dahulu ke aplikasi kita
+- Kita bisa meregistrasi Middleware dengan beberapa cara
+- Pertama kita bisa meregistrasi secara global
+- Global artinya Middleware akan dieksekusi di semua route, ini kita bisa meregistrasikan di field $middleware di Kernel
+
+* Route Middleware *
+- Selain global kita bisa registrasikan middleware per route dimana kita bisa registrasikan satu-satu atau bisa langsung buat group middleware
+- Untuk meregistrasikan satu-satu Middleware kita bisa langsung menggunakan class Middleware nya atau membuat alias di $routeMiddleware di Kernel
+
+* Middleware Group *
+- Kadang kita bisa menggabungkan beberapa Middleware dalam satu group sehingga ketika butuh kita cukup sebutkan groupnya saja
+- Laravel mendukung hal tersebut kita bisa buat nama group dan middleware-middleware yang tersedia di group tersebut di property $middlewareGroups di kelas Kernel
+- Untuk menggunakannya kita cukup menyebutkan nama groupnya saja
+
+* Middleware Parameter *
+- Jika kita ingin menambahkan dependency di Middleware kita bisa memanfaatkan dependency injecttion di Laravel, namun bagaimana jika kita ingin mengirimkan parameter sederhanya saja?
+- Kita bisa lakukan itu di handle() method, cukup tambahkan parameter tambahan setelah $next menggunakan : (titik dua), lalu  jika lebih dari satu parameter gunakan koma sebagai pemisahnya
+
+* Exclude Middleware *
+- Kita tahu bahwa di Laravel di Kernel terdapat group Middleware bernama web dan api disana sudah banyak sekali Middleware yang sudah secara default disediakan oleh Laravel
+- Kadang kita ingin meng-exclude atau membuat middleware di dalam sebuah route pada kasus seperti ini kita bisa lakukan ketika menambahkan route
+- Kita bisa menggunakan methiid withoutMiddleware() pada Route
+
+filename : app/Http/Middleware/ContohMiddleware.php, app/Http/Middleware/ParameterMiddleware.php, app/Http/Kernel.php/$routeMiddleware, routes.web.php, test/Feature/ContohMiddlewareTest.php

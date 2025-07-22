@@ -1,0 +1,30 @@
+** Request Input **
+- Saat membuat aplikasi web, kita tahu bahwa dalam HTTP Request kita bisa mengirim data baik iktu melaluii quuery atau melalui body (misal dalam bentuk form)
+- Biasanya kita menggunaka $_GET, $_POST atau $_FILE, namum di Laravel kita bisa menggunakan object Request mendapatkan input yang dikirim melalui HTTP Request
+
+* Mengambil Input *
+- Untuk mengambil input yang dikirim oleh user, tidak peduli apapun HTTP Method yang digunakan dan dari mana asalnya entah dari body atau query parameter
+- Untuk mengambil input user kita bisa menggunakan method input(key, default) pada Request dimana jika keynya tidak ada maka akan mengembalikan default value diparameter
+
+* Nested Input *
+- Salah satu fitur yang powerful di Laravel adalah ketika kita bisa mengambil input nested hanya dengan menggunakan titik
+- Misalnya jika kita menggunakan $request->input('name.first'), maka artinya itu kita mengambil key first di dalam name, ini coock ketika kita request dalam bentuk form atau json
+
+* Mengambil Semua Input *
+- Untuk mengambil semua input yang terdapat di HTTP Request baik itu dari query param ataupun body kita bisa menggunakan menthod input() tanpa parameter miliki Request
+- Return value dari method input() adalah array
+
+* Mengambil Array Input *
+- Laravel juga memiliki kemampuan untuk mengambil value dari input berupa array
+- Misal kita bisa gunakan $request->input('products.*.name') artinya kita mengambil semua name yang ada di array products
+
+* Input Query String *
+- Method input() digunakan untuk mengambil data di semua input, baik itu qury param atau body
+- Jika misal kita hanya ingin mengambil data di query param kita bisa menggunakan method $request->query(key)
+- Atau jika semua query ingin dalam bentu array kita bisa menggunakn $request->query() tanpa parameter key
+
+* Dinamic Properties *
+- Laravel juga mendukung Dinamic Properies yang secara otomatis akan mengambil key dari input Request
+- Misal kita menggunakan $request->first_name, jika dalam Object Request tidak ada property dengan nama $first_name maka secara otomatis akna mengambil input dengan key first_name
+
+filename : app/Http/Controller/InputController.php, /test/Feature/InputControllerTest.php dan Request.http

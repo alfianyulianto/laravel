@@ -1,0 +1,14 @@
+** Dependency Injection **
+- Di dalam pengembanga perangkat lunak ada konsep yang namanya Dependency Injection
+- Dependency Injection adalah teknik dimana sebuah object menerima object lain yang dibutuhkan atau istilahnya dependencies
+- Saat kita membuat object seringkali kita membuat object yang butuh object lain
+- https://en.wikipedia.org/wiki/Dependency_injection
+
+* Foo dan Bar *
+- Dari class Foo dan Bar kita tahu bahwa Bar membutuhkan Foo artinya Bar depends-on Foo atau Foo adalah dependency untuk Bar
+- Dependency Injection berarti kita perlu memasukan object Foo ke dalam Bar, sehingga Bar bisa menggunakan object Foo
+- Pada kode Foo dan Bar, kita menggunakan C untuk melakukan injection (memasukan dependency) sebenarnya caranya tidak hanya menggunakan Construction bisa menggunakan attribuat atau Function, namun sangat direkomendasikan menggunakan Constructor agar terlihat jelas dependencynya dan kita tidak lupa menambahkan dependencynya
+
+filename : /Data/Foo.php, /Data/Bar.php and test/Feature/DependencyInjectionTest.php
+
+

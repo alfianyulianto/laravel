@@ -1,0 +1,15 @@
+** Filter Request Input *
+- Kadang saat kita menerima input data dari user, kita ingin secara mudah menerima semua key input, lalu kita menyimpannya kedalam database misalnya
+- Pada kasus ini kadang sangat berbahaya jika misal user secara tidak sengaja mengirim key yang salah lalu kita mencoba melakukan update key yang salah itu ke database
+- Untuhnya laravel memiliki helper method di class Request untuk melakukan filter input
+
+* Method Filer Reqeust Input *
+- $request->only([key1, key2]) digunakan hanya untuk mengambil input yang kita sebutkan di parameter
+- $request->except([key1, key2]) digunakan untuk mengambil semua input tapi tidak dengan yang kita sebutkan di parameter
+
+* Middle Input *
+- Kadang-kadang kita ingin menambahkan default value input ketika input tersebut tidak dikirim di request
+- Kita bisa menggunakan method merge(array) untuk menambah input ke request, dan jika ada key yang sama otomatis akan digantis
+- Atau mergeIfMissingArray(key) untuk menambah input ke Request dan jika input dengan key yang sama sudah ada maka akan dibatalkan
+
+filename : /app/Http/Controllers/InputController.php/filterOnly, /app/Http/Controllers/InputController.php/filterExcept, /app/Http/Controllers/InputController.php/filterMerge dan Request.http

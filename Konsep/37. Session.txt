@@ -1,0 +1,40 @@
+** Session **
+- Seperti yang kita ketahuii HTTP itu stateles, artinya setiap request dilakukan secara independent dan tidak ada hubungannya dengan request lain
+- Session digunakan untuk menyimpan data yang bisa digunakan antar request dan biasanya session disimpan di presistent storage
+- Laravel menyediakan abstractio layer untuk kita mengelola session sehingga kita tidak perlu menggunakan PHP session lagi
+- Semua konfigurasi Laravel session terdapat di config/session.php
+
+* Session Driver *
+- Laravel mendukung banyak sekali session driver yaitu tempat session itu disimpan
+- file, session disimpan di storage/fremework/sessions
+- cookie, session disimpan di cookie dna di enkripsi
+- database, session disimpan di database
+- memchache / redis, session disimpan di in memory database
+- dynamodb, session disimpan di amazon dynamidb
+- array, session disimpan di in memory array
+
+* Mengambil Session *
+- Session direpresentasikan dalam interface Illuminate\Contracts\Session\Session
+- https://laravel.com/api/9.x/Illuminate/Contracts/Session/Session.html
+- Untuk mendapatkan object session ada banyak cara
+- Kita bisa menggunakan method sesion() dari object Request
+- Atau bisa menggunakan helper method session()
+- Atau bisa menggunakn faced Session
+
+* Meyimpan Data ke Session *
+- Ada banyak sekali method yang bisa kita gunakan untuk menyimpan data ke Session
+- put(key, value) untuk menyimpan data dengan key dan value
+- push(key, value) untuk menambah dara ke array dengan key dan value
+- pull(key, valuue) untuk mengambil data di array dan menghapusnya
+- increment(ket, increment) untuk menaikan value di session
+- decrement(key, decrement) untuk menurunkan value di session
+- forget(key) untuk menghapus data di session
+- flush() untuk menghapus semua data disession
+- invalidate() untuk menghapus semua data dan membuat session baru
+
+* Mengambil Data dari Session *
+- Ada banyak sekali method yang bisa digunkaan untuk mengambil data dari session
+- get(key, default) untuk mengambil data dari session dengan array
+- all() untuk mengambil semua data di session
+- has(key) untuk mengecek data di session
+- missing(key) untuk mengecek apakah data tidak ada disession

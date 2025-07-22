@@ -1,0 +1,21 @@
+** URL Generation **
+- Laravel menyediakan beberapa cara untuk membuat URL di aplikasi kita
+- Ini sangat berguna ketika kita butuh membuat link di View atau Response
+
+* Current URL *
+- Keadang kita ingin mengakses URL saat ini, sebenarnya kita bisa menggunakan object Requests
+- Namun jika dalam keadaan tidaka ada obeject Request kita bisa menggunakan class Illuminate\Routing\UrlGenerator
+- Untuk membuat class URL Generator kita bisa menggunakan helper function url() atau facade URL
+- url()->current() untuk mendapatkan url saat ini tanpa query param
+- url()->full() untuk mendapatkan url full dengan query param
+
+* URL untuk Named Routes *
+- URL Generator bisa digunakan untuk membuat link menuju named routes
+- Kita bisa menggunakan method route(name, parameter) atau URL::route(name, parameters) atau url()->route(name, parameters);
+
+* URL untuk Controller Action *
+- URL Generator juga bisa digunakan untuk membuat link menuju controller action
+- Laravel secara otomatis akan mencarikan path yang sesuai di route denga controller action tersebut
+- Kita bisa menggunakan method action(controllerAction, parameters) atau URL::action(controllerAction, parameters) atau url()->action(controllerAction, parameters)
+
+filename : route/web.php dan test/Feature/URLGenerationTest.php

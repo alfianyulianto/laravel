@@ -1,0 +1,46 @@
+** Service Provider **
+- Sekarang kita sudah tahu untuk melakukan dependency injection di Laravel, sekarang pertanyaannya apakah ada best practice diamana melakukan dependency injection tersebut?
+- Laravel menyediakan fitur bernama Service Provider, dari namanya kita tahu bahwa ini penyedia service atau dependency
+- Di dalam Service Provedire biasanya kita melakukan registrasi dependency di dalam Service Container
+- Bahkan proses bootstraping atau pembentukan object-object di Laravel dilakukan di Service Provider, kita bisa lihat banyak sekali file Service Provider di namespace App\Providers
+
+* Membuat Service Provider *
+- Untuk membuat Service Provider kita bisa memanfaatkan artisan untuk melakukan auto generate filenya
+- Kita bisa menggunakan perintah : php artisan make:provider NamaServiceProvider
+
+* Service Provider Function *
+- Di dalam Service Provider terdapat dua function yaitu register() dan boot()
+- Di register() kita melakukan registrasi dependency yang dibutuhkan ke Service Container, jangan melakukan kode selai registrasi di function register() juka tidak ingin mengalami error dependency belum tersedia
+- Function boot() dipanggil setelah function register() selesai, disini kita bisa melakukan apapun yang diperlukan setelah proses registrasi dpendency selesai
+
+
+
+* Registrasi Service Provider *
+- Setalah kita membuat Service Provider, secara default Service Provider tidak diload oleh Laravel
+- Untuk memberitahu Laravel jika kita ingin menambahkan Service Provider, kita perlu menambahkan pada config di app.php yang berisi class-class Service Provider yang akan dijalankan oleh Laravel
+
+filename : /app/Providers/FooBarServiceProvider.php, /config/app.php/providers dan /test/Feature/ServiceProviderTest.php/testServiceProvider
+
+* Binding & Singleton Properties *
+- Jika kita hanya butuh melakukan binding sederhana, misal dari interface ke class kita bisa menggunakan fitur binding via properties di Service Provider
+- Kita bisa tambahkan property bindings untuk membuat binding atau menggunakan property singletons untuk membuat binding singletons
+
+filenae : /app/Providers/FooBarServiceProvides.php/public array $singletons dan /test/Feature/ServiceProvider/testProperty
+
+* Deferred Provider *
+- Secara default samua Service Provider akan diloat oleh Laravel, baik itu kita butuhkan atau tidak
+- Laravel memiliki fitur bernama Deferred Provider diamana kita bisa menandai sebuah Service Provider agar tidak diload jika tidak dibutuhkan dependencynya
+- Kita bisa menandai Service Proveder kita dengan implementasi interface DeferrableProvider, lalu implementasi method provides() yang memberitahu tipe dependency apa saja yang terdapat di Service Provider ini
+- Dengan fitur ini Service Provider hanya akan diload ketika memang dependency nya diibutuhkan
+- Setiap ada request baru, maka Service Provider yang sudah Deferred tidak akan diload jika memang tidak dibutuhkan
+
+filename : /app/Providers/FooBarServiceProvides.php/provides
+
+* Clear Cache Service Provider *
+- Saat kita membuat Service Provider Laravel pertama kali, laravel akan melakukan proses kompilasi lalu memasukannya ke dalam folder bootstrap/cache/service.php di dalam array eager
+- Kita bisa memindahkannya ke dalam array deffered agar ketika kita membutuhkan dependencynya Service Provider akan diload
+- Untuk melakukannya kita bisa hapus terlebih dahulu hasil kompilasi yang di lakukan Laravel dengan memanfaatkan file artisan dengan perintah : php artisan clear-compiled
+
+- Sayangnya ketika kita runing di modenya unit test maka semuanya akan di load, untuk memastikannya kita bisa jalankan local development server
+
+filename : /bootstrap/cache/service.php

@@ -1,0 +1,8 @@
+** Menjalankan Laravel **
+- Saat kita membuat project Laravel, Laravel sendiri secara otomatis sudah menyediakan file bernama artisan
+- File artisan sendiri sebenarnya file yang berisi kode PHP
+- KIta bisa menggunakan perintah "php artisan" untuk melihat semua fitur yang bisa dilakukan oleh file artisan
+
+- File artisan bisa digunakan untuk melakukan banyak hal, salah satu contoh menjalankan aplikasi Laravel ketika proses development
+- Untuk menjalankan aplikasi Laravel dalam mode development kita bisa gunakan perintah : php artisan serve
+- Ketika menggunakan perintah "php artisan serve" tidak ada bedanya ketika menggunakan perintah "php -S localhost:8000" tapi di folder /public

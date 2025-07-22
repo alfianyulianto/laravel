@@ -1,0 +1,27 @@
+** Route Parameter **
+- Kadang kita ingin mengirimkan parameter yang terdapat dibagian dari URL, ketika kita membuat web contoh misal parameter untuk id di URL /products/{productId}
+- Laravel mendukung Route Parameter, dimana kita bisa menambahkan parameter di route URL, dan secara otomatis kita bisa mengambil datanya di closure yang kita gunakan di reoutes
+- Untuk membuat Route Parameter kita bisa gunakan {name}, kita bisa menambahkan beberapa route parameter asal namannya sama
+- Data Route Parameter tersebut akan dikirim secara otomatis pada closure function parameter
+
+filename : /test/Feature/RoutingTest.php/testRouteParameter
+
+* Regual Expression Constraints *
+- Kadang ada kalanya kita ingin menggunakan Route Parameter, namun parameternya memiliki pola tertentu misal parameternya hanya boleh angka
+- Pada kasus seperti ini kita bisa menambahkan regular expression di Route Parameter
+- Caranya kita bisa gunakan function where() setelah pembuatan routenya
+
+filename : /test/Feature/RoutingTest.php/testRouteParameterRegex
+
+* Optional Route Paramater *
+- Larave juga mendukung Route Parameter Optional, artinya parameternya tidak wajib diisi
+- Untuk membuat sebuah route parameter optional kita bisa menambahkan ? (tanda tanya)
+- Namun perlu diingat ketika kita membuat route parameter menjadi oprional kita perlu menambahkan default value di function closurenya
+
+filename : /test/Feature/RoutingTest.php/testRouteParameterOptional
+
+* Routing Conflic *
+- Saat membuat route dengan parameter kadang terjadi conflict routing
+- Di Laravel jika terjadi conflic tidak akan menyebabkan erorr namun Laravel akan memprioritaskan route yang pertama kali dibuat
+
+filename : /test/Feature/RoutingTest.php/testRouteParameterConflict

@@ -1,0 +1,8 @@
+** Application Environment **
+- Saat kita membuat aplikasi kadang kita ingin menentukan saat ini sedang berjalan di environment mana, misal di local, di dev, di staging, di qa atau di prodction
+- Di Laravel, bisanyan ini dilakukan dengan menggunakan environment variable APP_ENV
+- Dan untuk mengecek saat ini sedang berjalan di environment mana kita bisa menggunakan function App::environment(value) atau App::environement([value1, value2]), diamanak akan return true jika benar
+
+-  Ketika menggunakan unit test APP_ENV sudah dihardcode menjadi testing. Ini dapat di lihat di phpunit.xml
+
+filename : /test/Feature/AppEnvironmentTest.php

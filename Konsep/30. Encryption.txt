@@ -1,0 +1,15 @@
+** Encryption **
+- Laravel memiliki abstraction untuk melakukan encryption dengan ini kita tidak perlu meakukan enkripsi dan deskripsi secara manual kita bisa memanfaatkan fitur ini
+- Untuk melakukan enkripsi, Laravel membutuhkan key, dimana key tersebut disimpan di config/app.php
+- Secara default Laravel akan mengambil key tersebut dari environment APP_KEY kita bisa cek di file .env
+
+* Membuat Encryption Key *
+- Key hendaknya dibuat secara random dan secara berkala di ubah
+- Dan untuk membuat key secara random, kita tidak perlu buat secara manual kita bisa menggunakan bantuan file artisan dengan perintah : php artisan key:generate
+- Secara otomatis akan mengisi APP_KEY di .env
+
+* Melakukan Enktip dan Dekrip *
+- Untuk melakukan ekrip dan dekrip kita bisa menggunakan Facade Crypt
+- https://laravel.com/api/9.x/Illuminate/Support/Facades/Crypt.html
+
+filename : test/Feature/EncryptionTest.php

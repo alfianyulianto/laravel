@@ -1,0 +1,23 @@
+** Request **
+- Di PHP biasanya ketika kita ingin mendapatkan detail dari request biasanya kita lakukan menggunakan global variable seperti $_GET, $_POST dan lain-lain
+- Di Laravel tidak perlu menggunakan itu lagi, HTTP Request dibungkus dari sebuah object dari class Illuminate\Http\Request
+- Dan kita bisa menabahkan Request di parameter function di Routert atau di Controller dan secara otomatis nanti Laravel akan melakukan dependency injection data Request tersebut
+
+* Request Path *
+- Object Request banyak memiliki method yang bisa kita gunakan untuk mendapatkan informasi Path dan URL
+- $request->path() mendapatkan path, misal http://example.com/foo/bar akan mengembalikan foo/bar
+- $request->url akan mengembalikan URL tanpa query parameter
+- $request->fullUrl() untuk mendapatkan URL dengan query parameter
+
+* Request Method *
+- Request juga bisa digunakan untuk mendapatkan informasi HTTP Method
+- $request->method() akan mengembalikan HTTP Method
+- $request->isMethod(method) digunakna untuk mengecek apakah request memiliki HTTP Method sesuai parameter atau tidak misal $request->isMethod('post')
+
+* Request Header *
+- Untuk mendapatkan informasi HTTP Header kita juga bisa menggunakan object Request
+- $request->header(key) untuk mendapatkan data header dengan key parameter
+- $request->header(key, default) untuk mendapatkan data header dengan key parameter, jika tidak ada maka akan menggunakan data defaultnya
+- $request->bearerToken() untuk mendapatkan informasi token Bearer yang terdapat di header Authorization, dan secara otomatis menghapus prefix Bearernya
+
+filename : app/Http/Controller/HelloController.php, test/Feature/HelloControllerTest.php dan Request.http

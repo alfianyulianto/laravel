@@ -1,0 +1,19 @@
+** Response **
+- Sebelumnya kita sudah tahu bahwa di Route dan Controller kita bisa menggembalikan data berupa string dan view
+- Laravel memiliki class Illuminate\Http\Response yang bisa digunakan untuk merepresentasikan HTTP Response
+- Dengan class Response ini kita bisa mengubah HTTP Response seperti Body, Header, Cookie dan lain-lain
+- Untuk membuat object response kita bisa memanfaatkan function helper response(content, status, headers)
+
+* HTTP Response Header *
+- Saat kita membuat response kita bisa mengubah status dan juga response header
+- Kita bisa menggunakan function response (content, status, headers)
+- Atau kita bisa menggunakan method withHeaders(arrayHeader) atau header(key, value)
+
+* Response Type *
+- Sebenarnya Response sudah memiliki banyak sekali helper method untuk beberapa jenis response type
+- Untuk menampilkan view kita bisa menggunakan method view (name, data, status, headers)
+- Untuk menampilkan JSON kita bisa menggunakan method json(array, status, headers)s
+- Untuk menampilkan File kita bisa menggunakan method file(pathToFile, headers)
+- Untuk menampilkan Download kita bisa menggunakan method download(pathToFile, name, headers)
+
+filename : app/Http/Controllers/ResponseController.php dan test/Feature/ResponseControllerTest.php

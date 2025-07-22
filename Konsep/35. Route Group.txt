@@ -1,0 +1,23 @@
+** Route Group **
+- Laravel mendukung grouping Route, dimana dengan melakukan goruping Route kita bisa share konfigurasi antar Route dalam satu group
+- Ini lebih mudah dibandingkan membuat konfigurasi Route satu per satu
+
+* Route Prefix *
+- Laravel mendukung pembuatan Route Prefix diamana kita bisa membuat prefix (awalan) untuk url route
+- Ini sangat berguna ketika kita membuat route dengan awalan yang hampir sama
+- Kita bisa menggunakan function Route::prefix(prefix)->group(closure)
+
+* Route Middleware *
+- Route middleware mendukung grouping berdasarkan middleware dimana secara otomatis semua route akan memiliki middleware tersebut
+- Kita bisa menggunakan function Route::middleware(middlewareName)->group(closure);
+
+* Route Controller *
+- Route controller memungkinkan kita membuat route dengan controller yang sama
+- Ini mempermudah ketika kita ingin membuat beberapa route dengan class controler yang sama
+- Kita bisa menggunakan function Route::controller(controllerName)->group(closure)
+
+* Multiple Route Group *
+- Route juga bisa menggunakan beberapa jenis group misal kita ingin membuat group dengan nama prefix sama dan middleware sama, maka kita bisa lakukan juga dengan Route di Laravel
+- Kita bisa membuatnya Route::middleware(middlewareName)->prefix(prefix)->controller(controllerName)->group(closure)
+
+filename : route/web.php

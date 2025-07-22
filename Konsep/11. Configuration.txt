@@ -1,0 +1,21 @@
+** Configuration **
+- Environment variable cocok digunakan untuk jenis konfigurasi yang memang dapat berubah-ubah nilainya, dan terintegrasi baik dengan environment variable di sistem operasi
+- Laravel juga mendukung penulisan konfigurasi denfan menggunakan PHP Code, konfigurasi ini biasanya digunakan ketika memang dibutuhkan tidak terlalu sering berubah, dan biasanya pengaturannya hampir sama untuk tiap lokasi dijalankan aplikasi
+- Namun saat kita menggunakna fitur Laravel Configuration kita tetap bisa mengakses Environment Variable
+
+* Folder Configuration *
+- Laravel menyimpan semua konfigurasi di folder config yang terdapat di project
+- Dan prefix dari konfigurasi diawali dengan nama file php yang terdapat di project tersebut
+
+* Membuat File Konfigurasi *
+- Untuk membuat file configurasi kita cukup membuat file php di dalam folder config
+- Lalu di dalam file tersebut kita cukup return konfigurasi dalam bentuk array
+
+* Mengambil Konfigurasi *
+- Untuk mengambil konfigurasi di file konfigurasi kita bisa menggunakan function config(key, default)
+- Dimana pembuatan key pada config diawali dengan nama file, lalu diikuti dengan key yang terdapat di return valuenya
+- Tiap nested arrya menggunakan .(titik)
+- Misal contoh contoh.author.first, artinya kita akan mengambil dari file contoh.php lalu ambil data array key author dan di dalamnya kita ambil data key first
+- Sama seperti function env(), function config() juga memiliki parameter default value jika array konfogurasinya tidak tersedia
+
+filename : /test/Feature/ConfigurationTest.php

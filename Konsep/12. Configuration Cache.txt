@@ -1,0 +1,12 @@
+** Configuration Cache **
+- Saat kita terlalu banyak membuat file konfigurasi lama-lama membuat proses baca konfigurasi menjadi lambat karena Laravel harus membaca fille seriap kali mengambil konfigurasi
+- Pada saat proses development, hal ini mungkin bukan masalah namun jika sudah masuk ke production maka ini akan memperlambat peforma aplikasi Laravel kita
+- Laravel memiliki fitur untuk meng-cache data konfigurasi Laravel menjadi satu file sehingga proses membacanya lebih cepat karena datanya langsung diload saat aplikasi berjalan
+- Untuk membuat konfigurasi cache kita bisa gunakan perintah : php artisan config:cache
+
+- File hasil cache konfigurasi akan di simpan di dalam /bootstrap/cache/config.php
+
+* Hapus Configuration Cache *
+- Ketika file cache sudah dibuat, jika kita ingin menambah konfigurasi ke file php yang terdapat di folder config, maka config tersebut tidak akan bisa diakses
+- Hal ini karena laravel akan selalu menggunakan konfigurasi cache jika ada, oleh karena itu kita bisa buat ulang cachenya, atau jika kita ingin menghapus cachenya kita bisa gunakan perintah : php artisan config:clear
+

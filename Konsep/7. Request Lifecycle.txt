@@ -1,0 +1,20 @@
+** Request Lifecycle **
+- Ada baiknya kita perlu tahu cara kerja Laravel
+- Tertuama bagaimana alur hiduup dari request yang kita lakukan ke aplikasi Laravel
+
+* public/index.php *
+- Entry point pertama dari Laravel adalah sebuah file index.php yang terdapat di folder public
+- Semua request yang masuk ke aplikasi Laravel akan masuk melalui file ini
+- File ini sengaja disimpan di dalam folder public tersediri, agar file-file kode program lainnya tidak bisa diakses via URL
+- Isi file index.php sebenarnya tidak kompleks, hanya me-load fremework Laravel dan menjalankan kode program yang kita buat
+
+* Kernel *
+- Dari index.php request akan dilanjutkan ke class Kernel
+- Di Laravel terdapat dua jenis Kernal, HTTP Kernel dan Console Kernel, HTTP Kernel digunakan untuk mengani request berupa HTTP, sedangkan Console Kernel digunakan untuk mengangani request berupa perintah console
+
+* Service Provider *
+- Kernel sendiri adalah core dari logic aplikasi, dimana didalam Kernel request yang masuk ditangani sampai mendapatkan response
+- Kernel melakukan beberapa hal, pertama Kernel melakukan proses bootstraping, yaitu mel-load yang namanya Service Provider
+- Laravel akan melakukan iterasi semua Service Provider dan kelakukan prises registrasi dan juga bootstraping untuk semua Service Provider
+- Service Provider inilah yang bertanggung jawab melakukan bootstraping semua kompnen di Laravel, seperti database, queue, validation , routing dan lain-lain
+

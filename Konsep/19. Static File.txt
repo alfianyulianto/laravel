@@ -1,0 +1,18 @@
+* Laravel Entry Point *
+- Entry Point atau jalur utama dari Laravel sebenarnya adalah file index.php yang terdapat di folder public
+- Ketika kita melakukan request body, sebenarnya kita mengakses /index.php/hello
+- Lantas bagiaman jika kita ingin menambahkan file static? Misal JavaScript, CSS, HTML, Gambar, dan lain-lain
+
+** Static File **
+- Untuk menambahkan static file, kita bisa dengan mudah menambahkan ke dalam folder public
+- Secara otoamtis ketika kita mengakses url ke static, maka web server akan mencarai static file terlebih dahulu, jika tidak ada maka terakhir akan dikirim requestnya ke index.php
+
+* Untuk Apa Directory Resource? *
+- Jika diperhatikan ketika kita membuat project Laravel, terdapat folder resource
+- Selain views, di dalam terdapat folder css dan js
+- Kenapa ada file css dan js disana?
+- Jangan bingung ini fitur tambahan Laravel yang memanfaatkan NodeJs dimana dengan NodeJs kita bisa melakukan kompilasi file css dan js yang terdapat di folder resource agar di  minifiy (sehingga ukurannya menjadi lebih kecil)
+- Setalah di compile file css dan js akadipindahkan ke folder public
+- Perintah yang digunakan adalah npm run prod
+
+filename : /public/css/app.css dan /public/js/app.js (hasil compile)

@@ -1,0 +1,37 @@
+** Facades **
+- Ada kasus ketika kita tidak bisa mendapatkan object Application, misal kita membuat kode di class yang bukan fitur bawaan di Laravel, pada kasus seperti ini Facades sangat membantu
+- Facades adalah class yang menyendiakan static akses ke fitur di Service Container atau Application
+- Laravel banyak sekali menyediakan class Facades
+- Semua class Facades ada di namespace https://laravel.com/api/9.x/Illuminate/Support/Facades.html
+
+* Kapan Menggunakan Facades? *
+- Salalu menggunakan Facade jika memang dibutuhkan saja, jika bisa dilakukan dengan dependency injection selalu gunakan dependency injection
+- Terlalu banyak menggunakan Facades membuat kita tidak sadar bahwa sebuah class banyak sekali memiliki dependecny, jika menggunakan dependency injection kita sadar dengan banyak parameter yang terdapat di constructor
+
+* Facades vs Helper Function *
+- Di Laravel selain Facade ada juga Helper Function, bedanya Helper Function tidak dikumpulkan dalam class
+- Contohnya kita pernah menggunakan Helper Function bernama config() atau env(), itu adalah Helper Function yang terdapat di Laravel
+- Penggunaan Helper Function lebih mudah dibandingkan menggunakan Facades, tetapi penggunakan Facades jauh lebih mudah dimengerti secara kode
+
+filename : /test/Feature/FacadesTest.php/testConfig
+
+* Bagaiaman Facade Bekerja? *
+- Facade sebenarnya adalah class yang menyediakan akses ke dalam dependency yang terdapat di Service Container
+- Semua class Facades merupakan turunan dari class Illuminate\Support\Facades\Facade
+- Class Facades memiliki method __callStatic() yang akan digunakan sebagai magic method yang akan dipanggil ketika kita memanggil static method di Facade, dan akan meneruskan secara otomatis ke dependency yang terdapat di Service Container
+- Contoh Config::get() sebenarnya pemanggilan method get() didependency config di Service Container
+- Untuk nama dependency yang terdapat di Containerm kita bisa lihta di method getFacadeAccessor() di class Facade nya
+
+filename : /test/Feature/FacadesTest.php/testConfigDependency
+
+* Facades Mock *
+- Salah satu kekurangan menggunakan static function biasanya sulit untuk ditest karena mocking static function sangat sulit
+- Namun di Laravel sudah diseduakan function untuk melakukan mocking menggunakan Facades, sehingga kita lebih mudah ketika implementasi unit test
+- Laravel menggunakan library Mocker untuk melakukan mocking
+- https://github.com/mockery/mockery
+
+filename : /test/Feature/FacadesTest.php/testConfigMock
+
+* Daftar Facades *
+- Ada banyak Facades di Laravel dan hampir semuannya banyak yang menggunakan dependency di Service Container
+- https://laravel.com/docs/9.x/facades#facade-class-reference

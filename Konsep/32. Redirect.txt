@@ -1,0 +1,19 @@
+** Redirect **
+- Redirect itu sendiri di Laravel direpresentasikan dalam response Illuminate/Http/RedirectResponse
+- Untuk membuat object redirect kita bisa menggunakan helper function redirect(to)
+
+* Redirect to Named Routes *
+- Kita bisa menambahkan name di route
+- Laravel juga bisa melakukan redirect ke routes berdasrkan namanya salah satu keuntungannya adalah kita bisa menambahkan parameter tanpa harus manual membuat pathnya
+- Kita bisa menggunakan method route(name, routes) di RedirectResponse
+
+* Redirect to Controller Action *
+- Selain menggunakan Named Route, kita juga bisa melakukan redirect ke Controller Action
+- Secara otomatis nanti Laravel akan mencari path yang sesuai dengan Controller Action tersebut
+- Kita bisa menggunakan methid action(controller, params) di RedirectResponse
+
+* Redirect to External Domain *
+- Secara default redirect hanya dilakukan ke domain yang sama dengan lokasi domain aplikasi web Laravelnya
+- Jika kita ingin melakukan redirect ke domain lain kita bisa menggunakan method away(url) di RedirectResponse
+
+filename : app/Http/Controller/RedirectController.php dan test/Feature/RedirectControllerTest.php

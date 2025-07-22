@@ -1,0 +1,7 @@
+** File Upload **
+- Laravel juga sudah menyediakan methid file(key) di Request untuk mengambil request file upload
+- Tipe data File Upload direpresentasikan dalam class Illuminate\Http\UploadedFile di Laravel
+- https://laravel.com/api/9.x/Illuminate/Http/UploadedFile.html
+- File Upload di Laravel terintegrasi baik dengan File Storage
+
+filename : app/Http/Controller/FileController.php dan tests/Feature/FileControllerTest.php

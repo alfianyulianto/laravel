@@ -1,0 +1,11 @@
+** Artisan **
+- Saat membuat project Laravel, Laravel menyediakan file yang bernama artisan
+- File artisan ini adalah kode PHP yang bisa digunakan untuk banyak hal
+
+** Melihat Semua Fitur File Artisan **
+- Untuk melihat semua fitur file artisan kita bisa mengguanakan perintah : php artisan
+- Secara otomatis kita bisa melihat semua fitur yang ada di file artisan
+
+* Melihat Detail Informasi **
+- Untuk melihat detail informasi perintah yang terdapat di file artisan, kita bisa mengguanakan perintah : php artisan perintah --help
+- Contoh : php artisan serve --help~

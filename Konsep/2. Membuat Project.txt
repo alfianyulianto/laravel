@@ -1,0 +1,5 @@
+** Membuat Project **
+- Laravel mengguakan Composer untuk membuat project managementnya
+- Dan untuk membuat projectnya kita bisa menggunakan Composer dengan perintah : composer create-project laravel/laravel=version nama-folder
+- https://packagist.org/packages/laravel/laravel
+

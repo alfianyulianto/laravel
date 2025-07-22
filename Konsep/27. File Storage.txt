@@ -1,0 +1,23 @@
+** File Storage **
+- Laravel mendukung abstraction untuk menagement File Storage menggunakan libray Flysystem
+- Dengan menggunakan fitur File Storage ini, kita bisa menyimpan file ke dalam File Storage dan mengubah target dari File Storage tersebut
+- Misal kita bisa simpan file ke Local tempat terinstall aplikasi Laravel kita, atau bahkan kita bisa simpan file kita di Amazon S3
+- https://github.com/thephpleague/flysystem
+
+* Konfigurasi File Storage *
+- Konfigurasi file storage di Laravell terdapat di file config/filesystem.php
+- Kita bisa menambahkan banyak konfigurasi File Storage dan nanti ketika kita akan menyimpan file kita busa menentukan File Storage mana yang akan digunakan
+
+* FileSystem *
+- Implementasi tiap File Storage di Laravel adalah sebuah interface bernama FileSystem
+- https://laravel.com/api/9.x/Contracts/Filesystem/Filesystem.html
+- Dan untuk mendaparkan storage kita bisa gunakan Facade Storage::disk(namaFileStorage)
+- https://laravel.com/api/9.x/Illuminate/Support/Facades/Storage.html
+
+filename : /test/Feature/FileStorageTest.php/testStorage
+
+* Storage Link *
+- Secara default File Storage disimpan di folder /storage/app
+- Laravel memiliki fitur bernama Storage Link dimana kita bisa membuat link dari /storage/app/public ke folder /public/storage
+- Dengan ini maka file yang terdapat di File Storage Publik bisa diakses via web
+- Untuk membuatnya kita bisa menggunakan perintah : php artisan storage:link

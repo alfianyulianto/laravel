@@ -1,0 +1,22 @@
+- Laravel adalah framework di PHP untuk membuat Web atau API
+- Laravel pertama kali dibuat oleh Taylor Otwel tahun 2011
+- Laravel adalah framework yang open source, sehingga kita bisa menggunakan tanpa biaya dan juga bisa berkontribusi ke projectnya
+- https://laravel.com/
+- http://github.com/laravel/laravel
+
+** Kenapa Laravel? **
+- Saat ini Laravel adalah framework yang paling popular
+- Banyak perusahaan yang sudah menggunakan Laravel sebagai framework pilihan ketika menggunakan PHP
+- Laravel juga memiliki ekosistem yang sangat besar, terutama dari ekosistem teknologi pendukungnya dengan lebih mudah
+
+** Model View Controller **
+- Laravel sendiri membawa konsep MVC (Model View Controller)
+- Sehingga jika kita sudah terbiasa menggunakan kosep tersebut, kita akan mudah mengguakan Laravel
+
+** Library **
+- Laravel sendiri sebenarnya tidak membuat bagian pada fremeworknya sendiri
+- Beberapa bagian menggunakan library yang sudah polular di PHP
+- Contohnya project management, Laravel menggunakan Composer
+- Untuk Logging, Laravel menggunakan Monolog
+- Untuk Unit Test, Laravel menggunakan PHPUnit
+- Dan lain-lain

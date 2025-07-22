@@ -1,0 +1,13 @@
+** Input Type **
+- Class Request di Laravel memiliki beberapa helper method yang digunakan untuk melakukan konversi input secara otomatis
+- Ini bisa digunakan untuk mempermudah ketika kita ingin otomatis melakukan konversi input data ke tipe data yang kita inginkan
+
+* Boolean *
+- Untuk melakukan konversi input secara otomatis ke boolean, kita bisa gunakan method boolean(key, default) pada class Request
+
+* Date *
+- Untuk melakukan konversi tipe data ke Date secara otomatis, kita bisa menggunakan method date(key, pattern, timezone) pada class Request
+- Laravel menggunakan library Carbon untuk memnipulasi tipe data Date dan Time
+- https://gitbub.com/briannesbitt/Carbon
+
+filename : /app/Http/Controllers/InputController.php/inputType, /test/Feature/InputController.php/testInputType dan Request.http

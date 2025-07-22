@@ -1,0 +1,33 @@
+** Routing **
+- Routing adalah proses menerima HTTP Request dan menjalankan kode sesuai dengan URL yang diminta, Routing biasanya tergantung dari HTTP Method dan URL
+- Salah satu Service Provider yang paling penting di Laravel adalah RouteServiceProvider
+- RouteServiceProvider bertanggungjawab untuk melakukan load data routing dari folder routes jika hapus Service Provider ini, secara otomatis routing tidak akan berjalan
+- RouteServiceProvider secara default akan me-load data routing dari folder routes
+
+* Basic Routing *
+- Salah satu contoh routing yang paling sederhana adalah menggunaka path dan juga closure function sebagai hendlernya
+- Kita bisa menggunakan Facades Route, lalau menggunakan sesuai dengan HTTP Method nya misal :
+    - Route::get($url, $callback);
+    - Route::post($url, $callback);
+    - Route::put($url, $callback);
+    - Route::patch($url, $callback);
+    - Route::delete($url, $callback);
+    - Route::option($url, $callback);
+
+* Redirect *
+- Router juga bisa digunakna untuk melakukan redirect dari satu halaman ke halaman lain
+- Kita bisa menggunakan function Route::redirect(from, to)
+
+* Melihat Semua Routing *
+- Kadang kita ada kebutuhan melihat semua Routing yang ada di aplikasii Laravel kita
+- Untuk menlihatnya kita bisa memanfaatkan file artisan dengan perintah : php artisan route:list
+
+* Fallback Route *
+- Apa yang terjadi jika kita melakukan request ke halaman yang tidak ada di aplikasi Laravel kita? Secara otomatis akan mengembalikan error 404
+- Kadang-kadang kita ingin mengembalikan tampilan halaman error ketika halaman yang diakses tidak ada
+- Pada kasus seperti ini kita bisa membuat fallback route yaitu callback yang akan dieksekusi ketika tidak ada toute yang cocok dengan halaman yang diakses
+- Kita bisa mengguankan function Route::fallback(closure)
+
+filename : /routes/web.php dan /test/Feature/RoutingTest.php
+
+

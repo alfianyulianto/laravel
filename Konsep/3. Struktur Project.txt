@@ -1,0 +1,17 @@
+** Struktur Project **
+- Folder /app untuk menyimpan semua kode program kita
+- Folder /bootstrap merupakan folder bawaan dari Laravel, diaman ketika aplikasi dijalankan Laravel akan melakukan bootstraping
+- Folder /config untuk tempat menyimpan file configuration
+- Folder /database diperuntukan untuk create table, Laravel mendukung fitur database migration
+- Folder /lang untuk internationalisation, Laravel mendukung beberapa bahasa
+- Folder /public merupakan entry point yang akan dieskpose ke publik
+- Folder /resource untuk menyimpan resource-resource berupa js, css, dan image
+- Folder /routes untuk routing atau endpoint
+- Folder /storage untuk tempat menyimpan file yang diupload
+- Folder /test untuk menyimpan unit test
+- Folder /vendor merupakan bawaan dari composer, jadi semua library yang digunakan akan berada di folder ini
+- File artisan merupakan file yang digunakan untuk autogenerate Laravel
+- File gitignore untuk mengignore file atau folder agar tidak tercommit di repository git
+- File editorconfig untuk konfigurasi editor agar seragam ketika menggunakan IDE yang berbeda-beda, seperti indentasi, font, dan lain-lain
+- File env untuk konfigurasi environment
+

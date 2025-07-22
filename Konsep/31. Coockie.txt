@@ -1,0 +1,25 @@
+** Cookie **
+- Saat kita membuat HTTP Response kadang kita perlu membuat cookie
+- Cookie adalah data yang otomatis dikirim ketika kita melakukan HTTP Request juga
+- Jadi kadang Cookie banyak digunakan untuk menlakukan management session diaplikasi berbasis web
+
+* Secure Cookie *
+- Secara default coomie yang dibuat di Laravel akan selalu di enkripsi dan ketika kita membaca cookie secara otomatis akan di dekrip
+- Semua hal itu dilakukan secara otomatis oleh class App\Http\Middleware\EncryptCookies
+- Jika misal kita tidak ingin melakukan enkripsi pada sebua cookie kita bisa mengubah property EncyptCookies yang bernama $except
+
+* Membuat Cookie *
+- Untuk membuat cookie kita bisa menggunakan method cookie(name, value, timeout, path, domain, secure, httpOnly) di Object Response
+
+* Menerima Cookie *
+- Setelah membuat Cookie di Response, secara otomatis Cookie akan disimpan di Browser sampai timeout atau expired
+- Browser akan secara otomatis akan mengirim Cookie tersebut ke domain dan path yang sudah ditentukan ketika kita membuat Cookie
+- Oleh karena itu kita bisa menangkap cookie tersebut di Response dengan method cookie(name, default)
+- Atau kita bisa mengambil semua Cookie dalam array menggunakna $request->cookies->all()
+
+* Clear Cookie *
+- Tidak ada cara menghapus cookie
+- Namun jika kita ingin menghapus cookie kita busa membuat cookie dengan nama yang sama denga value kosong dan waktu expired secepatnya
+- Di Laravel hal ini bisa kita lakukan dengan menggunakan method withoutCookie(name)
+
+filename : app/Http/Controller/CookieController.php, test/Feature/CookieControllerTest.php, Reqeust.http

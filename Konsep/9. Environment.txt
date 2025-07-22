@@ -1,0 +1,18 @@
+** Environment **
+- Saat kita membuat aplikasi, kadang kita perlu menyimpan nilai konfigurasi di environment variable
+- Laravel memiliki fitur untuk mengambil data dari environment variable
+- Kita bisa menggunakan function env(key) atau Env::get(key) untuk mendaptkan nilai dari environement variable
+- Internal implementasi dari Environment variable di Larvel menggunakan library
+- https://github.com/vlucas/phpdotenv
+
+filename : /test/Feature/EnvironementTest.php
+
+* File .env *
+- Selain membaca dari environement variable, Laravel juga memiliki kemampuan untuk membaca nilai dari file .env yang terdapat di project Laravel
+- Kita cukup menambah environment ke file .env
+- File .env secara default di ignonre di Git Repository, oleh karena itu kita bisa menambah konfigurasi dilocal tanpa takut ter-commit ke Git Repository
+
+* Default Value *
+- Laravel mendukung default value untuk environemnt variable
+- Default value adalah nilai yang akan digunakan ketika environment variable yang kita ambil tidak tersedia
+- Kita bisa menggunakan function env(key, default) atau Env::get(key, default)

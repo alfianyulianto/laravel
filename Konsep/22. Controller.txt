@@ -1,0 +1,18 @@
+** Controller **
+- Membuat route memang mudah, tapi jika kita menyimpan semua logic aplikasi kita di closure function Route, lama--lama akan sulit untuk dilakukan
+- Di Laravel kita bisa menggunakan Controller untuk menyimpan loogic dari Route sehingga tidak perlu kita lakukan lagi di Route
+- Controller direpresentasikan sebagai class, dan penamaan classnya selalu diakhiri dengan Controller, misal UserController, ProductController, CatageoryController dan lain-lain
+
+* Membuat Controller *
+- Untuk membuat Controller, kita bisa membuatnya di namespace App\Http\Controllers, diamana class Controller turunan dari class Illuminate\Routing\Controller
+- Agar lebih mudah kita bisa menggunakan file artisan untuk membuat controller, caranya dengan menggunakan perintah : php artisan make:controller NamaController
+
+* Membuat Function di Controller *
+- Sebagai pengganti closure function di Route kita bisa membuat function di Controller dan menaruh semua logic di function Controller
+- Selanjutnya kita bisa meregistrasikan function Controller kedalam sebuah Route, dengan cara mengganti parameter closure di route dengan arrya yang berisi class Controller dan juga function namenya
+
+filename : /app/http/controllers/HelloController.php, /routes/web.php dan test/Feature/HelloControllerTest.php
+
+* Dependency Injection *
+- Controller mendukung Dependency Injection pembuatan object Controller sebanarnya dilakukan oleh Service Container
+- Dengan demikian kita bisa menambahkan dependency yang kita butuhkan di Constructor Controller, dan secara otomatis Laravel akan mengembalikan dependency tersebut dari Service Container

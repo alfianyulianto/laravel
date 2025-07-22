@@ -1,0 +1,25 @@
+** Testing **
+- Laravel menggunakan PHPUnit untuk impelementasi unit testnya
+- Secara garis besar di Laravel terdapat dua jenis test, unit test dan feature test / integration test
+
+* Unit Test *
+- Untuk unit test, kita bisa membuat unit test seperti menggunakan PHPUnit biasanya
+- Yaitu dengan membuat class turunan dari PHPUnit\Framework\TestCase
+- Jika kita ingin mebuat test case tanpa fitur Laravle, maka kita cukup membuat unit test saja
+
+* Integration test *
+- Laravel emmiliki fitur yang mempermudah kita untuk membuat integration test
+- Bedanya dari unit test, di integration test, aplikasi Laravel bisa diakses dengan mudah, misal kita nanti ingin memanggil Database, Controller, dan lain-lain
+- Untuk membuat Integration Test, kita cukup membuat class turunan dari Illuminate\Foundation\Testing\Case
+- Integration Test akan jauh lebih lambat dari Unit Test, karena kita butuh me-load framework Laravel terlebih dahulu
+- Dan jika kita butuh fitur Laravel, maka kita wajib menggunakan Integration Test
+
+* Membuat Test *
+- Untuk membuat Integrasion Test, kita bisa lakukan manual atau kita bisa menggunakan file artisan dengan perintah : php artisan make:test NamaTest
+- Secara otomatis akan masuk ke dalam folder tests/Feature
+- Jika kita ingin membuat Unit Test kita bisa menggunakan perintah : php artisan make:test NamaTest --unit
+- Secara otomatis masuk ke dalam folder tests/Unit
+
+* Menjalankan Test *
+- Untuk menjalankan test, kita bisa gunakan PHPUnit seperti bisannya
+- Atau jika ingin menjalankan semua test, bisa menggunakan file artisan dengan perintah : php artisan test

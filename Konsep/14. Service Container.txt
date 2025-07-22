@@ -1,0 +1,56 @@
+** Service Container **
+- Laravel memiliki fitur untuk melakukan Dependency Injection secara otomatis
+- Di Laravel fitur ini bernama Service Container, dimana Service Container ini merupakan fitur yang digunakan untuk menajemen dependency dan juga dependency injection
+
+* Application Class *
+- Service Container di Laravel direpresentasikan dalam class bernama Application
+- Kita tidak perlu membuat class Application secara manual karena semua sudah dilakukan secara otomatis oleh fremwork Laravel
+- Di semua project Laravel, hampir disemua bagian terdapat field $app yang merupakan instance dari Application
+- https://laravel.com/api/9.x/Illuminate/Foundation/Application.html
+
+* Membuat Dependency *
+- Dengan menggunakan Service Container kita tidak perlu membuat object secara manual lagi menggunakan kata kunci new
+- Kita bisa menggunakan function make(key) yang terdapat di class Application untuk membuat dependency secara otomatis
+- Saat kita menggunakan make(key) object akan selalu dibut baru, jadi harap hati-hati ketika menggunakannya karena dia bukan menggunakan object yang sama
+
+filename : /test/Feature/ServiceContainer.php
+
+* Mengubah Cara Mambuat Dependency *
+- Saat kita menggunakan function make(key) secara otomatis Laravel akan membuat object namun kadang kita ingin menentukan cara pembuatan objectnya
+- Pada kasus seperti ini kita bisa menggunakan method bind(key, closure)
+- Kita cukup returnkan data yang kita inginkan di function closure
+- Saat kita menggunakan make(key) untuk mengambil dependencynya secara otomatis function closure akan dipanggil
+- Perlu diingat juga setiap kita memanggil make(key),  maka function closure akan selalu dipanggil jadi bukan menggunakan object yang sama
+
+filename : /app/Data/Person.php /test/Feature/ServiceContainer.php/testBind
+
+* Singleton *
+- Sebelumnya kita menggunakan make(key), maka secara default Laravel akan membuat object baru, atau jika menggunakan bind(key, closure), function closure akan selalu dipanggil
+- Kadang ada kebutuhan kita membuat object Singelton, yaitu satu object saja, ketika kita butuh kita cukup memanggil object yang sama
+- Pada kasus ini kita bisa menggunakan function singleton(key, closure), maka secara otomatis ketika kita membuat make(key), maka object akan dibuat diawal, selanjutnya object yang sama akan digunakan terus menerus ketika kita memanggil menggunakan make(key)
+
+filename : /test/Feature/ServiceContainetTest.php/testSingleton
+
+* Instance *
+- Selain menggunakan function singleton(key, closure), untuk membuat singleton object kita juga bisa menggunakan object yang sudah ada, dengan menggunakan function instance(key, object)
+- Ketika kita menggunakan make(key) maka instance object tersebut akan dikembalikan
+
+filename : /test/Feature/ServiceContainerTest.php/testInstance
+
+* Dependency Injection *
+- Sekarang kita tahu bagaiaman cara membuat dependency dan juga mendapatkan dependency di Laravel, sekarang bagaiaman caranya melakukan dependency injection?
+- Secara default ketika kita menggunakan make(key), lalu Laravel mendeteksi terdapat constructor, maka Laravel akan mencoba menggunakan dependency yang sesuai dengan tipe yang dibutuhkan di Laravel
+
+filename : /test/Feature/ServiceContainer.php/testDependencyInjection
+
+* Dependency Injection di Closure *
+- Dalam function closure yang kita gunakan kita juga bisa menggunakan parameter $app untuk mengambil object yang sudah ada di service container
+- Kadang ini mempermudah ketika kita membuat object yang kompleks
+
+filename : /test/Feature/ServiceContainer.php/testDependencyInjectionClosure
+
+* Binding Interface ke Class *
+- Dalamn praktek pengmbangan perangkat lunak, hal yang bagus ketika membuat sebuah class yang berhugungan dengan logic adalah, membuat interface sebagai kontaknya. Harapanya agar implementasi classnya bisa berbeda-beda tanpa harus mengubah kontrak interfacenya
+- Laravel memiliki fitur melakukan binding dari interface ke class secara mudah, kita bisa menggunakan function bind(interface, class) atau bind(interface, closure) dimana closurenya mengembalikan object class implementasinya, atau juga bisa menggunakan function singleton(interface, class) dan singleton(interface, closure)
+
+filename : /app/Services/HelloService.php, /app/Services/HelloSericeIndonesia.php, /test/Feature/ServiceContainerTest.php/testHelloService

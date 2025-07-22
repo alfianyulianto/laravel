@@ -1,0 +1,45 @@
+** View **
+- Membuat response daru Route itu sangat mudah, tapi jika misal kita ingin membuat response yang kompleks seperti HTML, maka akan sulit jika kita lakukan di Route
+- View adalah fitur di Laravel yang digunakan untuk mempermudah dalam pembuatan tampikan halaman web HTML
+- Dengan View kita bisa membedakan lokasi logic aplikasi dengan kode tammpilan
+- Semua View disimpan di folder resource/views
+
+* Blade Templating *
+- Laravel menggunakan template engine yang bernama Balade, untuk membuat kode Viewnya jadi tidak seperti kode PHP biasa
+- Blade menggunakan ekstensi blade.php sebagai penamaan filenya, misal index.blade.php
+
+* Blade Variable *
+- Salah satu keuntungan menggunakan template dibandingkan menggunakan kode PHP langsung adalah, kita bisa memisahkan kode logic program dengan template (tampilan)
+- Di Blade walaupun kita bisa menggunakan kode PHP tapi tidak disaranak menggunakan itu
+- Cara yang direkomendasikan adalah kita hanya membuat variable ditemplate blade lalu mengirim variable tersebut dari luar ketika akan menampikan templatenya
+- Untuk menampilkan variable ditemplate kita bisa menggunakan {{$name}} dimana nanti variable $name bisa diambil secara otomatis dari data yang dikirim ketika menampilkan view blade nya
+
+* Rendering View *
+- Setelah membuat view selanjutnya untuk merender (menampilkan) Vuew tersebut di dalam Route kita bisa menggunakan function Route::view(url, template, array) atau menggunakan view(template, array) di dalam closure Route
+- Dimana template adalah nama template, tanpa menggunakan blade.php dan array berisikan data variable yang ingin kita gunakan
+
+* Nested View Directory *
+- View juga bisa disimpan di dalam directory lagi di dalam directory views
+- Hal ini baik ketika kita banyak membuat views dan ingin melakukan management file views
+- Namun ketika kita ingin mengambil nilai viewsnya kita perlu ganti menjadi titik, tidak menggunakan / (slash)
+- Misal jika kita buat views di folder admin/profile.php, maka untuk mengakseesnya kita gunakan admin.profile
+
+filename : routes/web.php, /resources/views/hello.php, /resources/views/hello/world.php dan /test/Feature/ViewTest.php
+
+* Optimazing Views *
+- Secara default Blade Template akan di compile menjadi kode PHP ketika ada request, Laravel akan mengecek apakah hasil Blade Complie ada atau tidak, jika ada maka akan menggunakan jika tidak ada maka akan melakukan compile
+- Termasuk juga akan mendeteksi ketika ada perubahan Blade Template
+- Kompilasi ketika request masuk akan ada efek buruknya, yaitu peformanya jadi lambat karena harus melakukan kompilasi. Oleh karena itu ketika nanti menjalakan aplikasi Laravel di production ada baiknya melakukan proses kompilasi seleuruh blade template terlebihdahulu agar tidak perlu melakukan kompilasi lagi ketika request masuk
+
+* Compiling View *
+- Untuk melakukan compile view atau blade template kita bisa gunakan perintah : php artisan view:cache
+- Semua hasil compile view akan disimpan di folder storage/framework/views
+- Jika kita ingin menghapus seluruh hasil compile, kita bisa gunakan perintah : php artisan view:clear
+
+filename : /storage/framework/views
+
+* Test View Tanpa Routing *
+- Kadang kita ingin membuat view tanpa routing, misal untuk mengirim email misalnya
+- Pada kasus ini kita bisa melakukan view secara langsung tanpa harus membuat Route terlebih dahulu
+
+filename : /test/Feature/ViewTest.php/testWithoutRoutes
